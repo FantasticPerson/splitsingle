@@ -1,0 +1,8 @@
+node_modules/
+.tmp/
+.DS_Store
+*.log
+out/
+dist/
+npm-cache/
+offline-package/

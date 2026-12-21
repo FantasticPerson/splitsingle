@@ -1,0 +1,93 @@
+name: 打包 Windows 离线安装包
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  package-windows-offline:
+    name: 构建并验证离线包
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: 获取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 生成并验证离线 npm 缓存
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $cacheDir = Join-Path $env:RUNNER_TEMP 'splittosingle-npm-cache'
+          if (Test-Path $cacheDir) {
+            Remove-Item -LiteralPath $cacheDir -Recurse -Force
+          }
+
+          Write-Host '正在下载依赖并填充 npm 缓存...'
+          npm ci --cache $cacheDir --replace-registry-host=never --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          Write-Host '正在删除 node_modules 并验证仅使用缓存离线安装...'
+          if (Test-Path 'node_modules') {
+            Remove-Item -LiteralPath 'node_modules' -Recurse -Force
+          }
+          npm ci --offline --cache $cacheDir --replace-registry-host=never --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          Write-Host '正在 Windows 环境运行测试...'
+          npm test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $logsDir = Join-Path $cacheDir '_logs'
+          if (Test-Path $logsDir) {
+            Remove-Item -LiteralPath $logsDir -Recurse -Force
+          }
+          $notifierFile = Join-Path $cacheDir '_update-notifier-last-checked'
+          if (Test-Path $notifierFile) {
+            Remove-Item -LiteralPath $notifierFile -Force
+          }
+
+          if (-not (Test-Path (Join-Path $cacheDir '_cacache'))) {
+            throw '未生成有效的 npm 缓存目录。'
+          }
+
+      - name: 组装离线包
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stageDir = Join-Path $env:RUNNER_TEMP 'offline-package'
+          if (Test-Path $stageDir) {
+            Remove-Item -LiteralPath $stageDir -Recurse -Force
+          }
+          New-Item -ItemType Directory -Path $stageDir | Out-Null
+
+          $excluded = @('.git', '.github', 'node_modules', '.tmp', 'dist', 'out', 'npm-cache')
+          Get-ChildItem -Force | Where-Object { $_.Name -notin $excluded } | ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination $stageDir -Recurse -Force
+          }
+
+          $cacheDir = Join-Path $env:RUNNER_TEMP 'splittosingle-npm-cache'
+          Copy-Item -LiteralPath $cacheDir -Destination (Join-Path $stageDir 'npm-cache') -Recurse -Force
+
+          $totalBytes = (Get-ChildItem -LiteralPath $stageDir -Recurse -File | Measure-Object -Property Length -Sum).Sum
+          $sizeMb = [math]::Round($totalBytes / 1MB, 2)
+          Write-Host "离线包已生成，共 ${sizeMb} MB。"
+          Get-ChildItem -LiteralPath $stageDir | Select-Object Name, Length
+
+      - name: 上传离线安装包
+        uses: actions/upload-artifact@v4
+        with:
+          name: splittosingle-windows-offline-${{ github.run_number }}
+          path: ${{ runner.temp }}/offline-package
+          if-no-files-found: error
+          retention-days: 30

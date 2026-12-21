@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="把 Excel 表格按行拆分成一份份排版好的 Word 文档，本地处理，批量打包下载。" />
+    <meta name="theme-color" content="#f6f1e7" />
+    <title>拆成单｜Excel 按行拆成 Word</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="page-texture" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="拆成单首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36">
+            <rect width="36" height="36" rx="10" fill="#173f35" />
+            <rect x="7" y="8" width="9" height="20" rx="2.5" fill="#f7f0e2" />
+            <path d="M10 13h3M10 17h3M10 21h3" stroke="#173f35" stroke-width="1.4" stroke-linecap="round" opacity=".45" />
+            <path d="M19 18h9m0 0-2.8-2.8M28 18l-2.8 2.8" fill="none" stroke="#d5a95c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="21" y="8" width="9" height="20" rx="2.5" fill="#c5573b" />
+            <path d="M24 13h3M24 17h3M24 21h3" stroke="#fff7ec" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">拆成单</span>
+          <span class="brand-sub">Excel 批量转 Word</span>
+        </span>
+      </a>
+
+      <div class="header-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="header-note-long">本地处理 · 文件不上传云端</span>
+        <span class="header-note-short">本地处理</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>EXCEL → WORD · 逐条交付</p>
+          <h1 id="hero-title">一份表格，<br /><span class="headline-mark">拆成一沓 Word。</span></h1>
+          <p class="hero-desc">选一列作为文件名，每一行自动排成一份干净的 Word 文档。适合名单、档案、通知、回执等需要逐条发给不同人的场景。</p>
+          <ul class="feature-pills" aria-label="核心特性">
+            <li>一行一份</li>
+            <li>保留换行</li>
+            <li>重名自动编号</li>
+            <li>ZIP 打包下载</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hero-svg" viewBox="0 0 520 360" role="presentation">
+            <defs>
+              <filter id="card-shadow" x="-20%" y="-20%" width="150%" height="160%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2b2a20" flood-opacity=".13" />
+              </filter>
+              <linearGradient id="sheet-header" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#205345" />
+                <stop offset="1" stop-color="#14382f" />
+              </linearGradient>
+              <linearGradient id="doc-accent" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d2684a" />
+                <stop offset="1" stop-color="#b34a31" />
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="266" cy="184" rx="212" ry="132" fill="#e6ddcc" opacity=".78" />
+            <circle cx="456" cy="50" r="7" fill="#d5a95c" />
+            <circle cx="69" cy="319" r="5" fill="#c5573b" opacity=".72" />
+            <path d="M415 310c15-6 29-4 39 5" fill="none" stroke="#173f35" stroke-width="2" stroke-linecap="round" opacity=".34" />
+
+            <g class="art-sheet">
+              <rect x="38" y="62" width="198" height="236" rx="16" fill="#fffdf8" stroke="#d7cebc" stroke-width="1.5" filter="url(#card-shadow)" />
+              <path d="M54 62h166a16 16 0 0 1 16 16v31H38V78a16 16 0 0 1 16-16Z" fill="url(#sheet-header)" />
+              <rect x="57" y="78" width="50" height="8" rx="4" fill="#f8f3e8" opacity=".95" />
+              <rect x="57" y="95" width="31" height="4" rx="2" fill="#f8f3e8" opacity=".42" />
+              <circle cx="208" cy="90" r="10" fill="#d5a95c" />
+              <path d="M203.5 90h9M208 85.5v9" stroke="#173f35" stroke-width="1.6" stroke-linecap="round" />
+
+              <g stroke="#dfd7c7" stroke-width="1">
+                <path d="M38 132h198M38 166h198M38 200h198M38 234h198M38 268h198" />
+                <path d="M108 109v189M170 109v189" />
+              </g>
+
+              <g fill="#b8b0a1">
+                <rect x="51" y="121" width="35" height="5" rx="2.5" />
+                <rect x="119" y="121" width="28" height="5" rx="2.5" />
+                <rect x="181" y="121" width="25" height="5" rx="2.5" />
+                <rect x="51" y="150" width="39" height="5" rx="2.5" />
+                <rect x="119" y="150" width="32" height="5" rx="2.5" />
+                <rect x="181" y="150" width="20" height="5" rx="2.5" />
+                <rect x="51" y="184" width="34" height="5" rx="2.5" />
+                <rect x="119" y="184" width="29" height="5" rx="2.5" />
+                <rect x="181" y="184" width="24" height="5" rx="2.5" />
+                <rect x="51" y="219" width="40" height="5" rx="2.5" />
+                <rect x="119" y="219" width="25" height="5" rx="2.5" />
+                <rect x="51" y="252" width="32" height="5" rx="2.5" />
+                <rect x="119" y="252" width="34" height="5" rx="2.5" />
+                <rect x="181" y="252" width="19" height="5" rx="2.5" />
+                <rect x="51" y="279" width="27" height="5" rx="2.5" />
+                <rect x="119" y="279" width="31" height="5" rx="2.5" />
+              </g>
+
+              <rect x="45" y="204" width="184" height="29" rx="8" fill="#fbe8de" stroke="#c5573b" stroke-width="1.4" />
+              <circle cx="214" cy="218.5" r="7.5" fill="#c5573b" />
+              <path d="m210.7 218.5 2.2 2.2 4-4.3" fill="none" stroke="#fffaf2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <path class="art-flow art-flow-one" d="M248 168c38 0 42-58 78-58" fill="none" stroke="#9c917f" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 8" />
+            <path class="art-flow art-flow-two" d="M246 208c33 0 39 28 70 28" fill="none" stroke="#9c917f" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 8" />
+            <path class="art-flow art-flow-three" d="M249 242c27 0 30 50 59 50" fill="none" stroke="#9c917f" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 8" />
+
+            <g class="art-doc art-doc-one">
+              <g transform="rotate(3 398 104)" filter="url(#card-shadow)">
+                <rect x="318" y="52" width="168" height="102" rx="14" fill="#fffdf8" stroke="#d9d0bf" stroke-width="1.3" />
+                <rect x="333" y="68" width="28" height="28" rx="8" fill="url(#doc-accent)" />
+                <path d="M340 78h14M340 84h10" stroke="#fff8ef" stroke-width="1.7" stroke-linecap="round" />
+                <rect x="371" y="70" width="62" height="7" rx="3.5" fill="#273e36" />
+                <rect x="371" y="84" width="41" height="5" rx="2.5" fill="#c9c1b2" />
+                <rect x="333" y="112" width="128" height="5" rx="2.5" fill="#d8d0c2" />
+                <rect x="333" y="125" width="96" height="5" rx="2.5" fill="#e3dbce" />
+              </g>
+            </g>
+
+            <g class="art-doc art-doc-two">
+              <g transform="rotate(-3 405 206)" filter="url(#card-shadow)">
+                <rect x="336" y="154" width="154" height="94" rx="14" fill="#fffdf8" stroke="#d9d0bf" stroke-width="1.3" />
+                <rect x="350" y="169" width="26" height="26" rx="7" fill="#e8efe9" />
+                <path d="M357 179h12M357 185h9" stroke="#245346" stroke-width="1.7" stroke-linecap="round" />
+                <rect x="386" y="172" width="54" height="7" rx="3.5" fill="#b7ad9c" />
+                <rect x="386" y="185" width="36" height="5" rx="2.5" fill="#d3cbbc" />
+                <rect x="350" y="210" width="114" height="5" rx="2.5" fill="#d8d0c2" />
+                <rect x="350" y="223" width="78" height="5" rx="2.5" fill="#e3dbce" />
+              </g>
+            </g>
+
+            <g class="art-doc art-doc-three">
+              <g transform="rotate(2 394 294)" filter="url(#card-shadow)">
+                <rect x="310" y="248" width="176" height="86" rx="14" fill="#fffdf8" stroke="#d9d0bf" stroke-width="1.3" />
+                <rect x="324" y="262" width="25" height="25" rx="7" fill="#f4ead8" />
+                <circle cx="336.5" cy="274.5" r="5" fill="none" stroke="#b27b37" stroke-width="1.6" />
+                <rect x="359" y="265" width="62" height="7" rx="3.5" fill="#273e36" />
+                <rect x="359" y="278" width="44" height="5" rx="2.5" fill="#c9c1b2" />
+                <rect x="324" y="299" width="136" height="5" rx="2.5" fill="#d8d0c2" />
+                <rect x="324" y="312" width="96" height="5" rx="2.5" fill="#e3dbce" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="workflow" aria-label="使用步骤">
+        <ol class="steps">
+          <li class="step is-active" data-step="1">
+            <span class="step-number">01</span>
+            <span class="step-copy"><strong>上传表格</strong><small>.xlsx 文件</small></span>
+          </li>
+          <li class="step" data-step="2">
+            <span class="step-number">02</span>
+            <span class="step-copy"><strong>确认拆分</strong><small>选工作表与命名列</small></span>
+          </li>
+          <li class="step" data-step="3">
+            <span class="step-number">03</span>
+            <span class="step-copy"><strong>批量下载</strong><small>ZIP 内含全部 Word</small></span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="panel upload-panel" id="uploadPanel" aria-labelledby="upload-title">
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="选择或拖入 Excel 文件" aria-describedby="dropzoneMeta">
+          <input type="file" id="fileInput" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
+          <div class="dropzone-visual" aria-hidden="true">
+            <svg viewBox="0 0 72 72" width="72" height="72">
+              <rect x="8" y="8" width="56" height="56" rx="17" fill="#eef0e8" />
+              <rect x="20" y="17" width="25" height="34" rx="5" fill="#fffdf8" stroke="#173f35" stroke-width="1.8" />
+              <path d="M25 25h15M25 32h15M25 39h9" stroke="#173f35" stroke-width="1.8" stroke-linecap="round" opacity=".55" />
+              <rect x="35" y="28" width="20" height="27" rx="5" fill="#c5573b" stroke="#fffdf8" stroke-width="1.5" />
+              <path d="M40 36h10M40 42h10M40 48h6" stroke="#fff7ee" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="50" cy="23" r="9" fill="#173f35" />
+              <path d="M50 27v-8m0 0-3.2 3.2M50 19l3.2 3.2" fill="none" stroke="#f9f4e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h2 id="upload-title">把 Excel 拖到这里</h2>
+          <p class="dropzone-action">或者 <span class="link-text">点击选择文件</span></p>
+          <p class="dropzone-meta" id="dropzoneMeta">支持 .xlsx · 单个文件不超过 25 MB · 建议第一行是表头</p>
+          <span class="dropzone-loading" aria-hidden="true"><span class="spinner"></span>正在读取工作簿…</span>
+        </div>
+
+        <div class="upload-foot">
+          <div class="default-rules">
+            <strong>默认规则</strong>
+            <span>一行一份 Word</span>
+            <span>保留单元格换行</span>
+            <span>跳过空白字段</span>
+          </div>
+          <div class="privacy-note">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+              <rect x="4" y="9" width="12" height="8" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="M7 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span>只在当前电脑的浏览器与本地服务之间处理，不保存文件</span>
+          </div>
+        </div>
+        <div class="alert" id="uploadError" role="alert" hidden>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M10 5.8v5M10 13.8v.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <span id="uploadErrorText"></span>
+        </div>
+      </section>
+
+      <section class="panel setup-panel" id="setupPanel" aria-label="拆分设置与预览" hidden>
+        <div class="file-bar">
+          <div class="file-identity">
+            <span class="file-icon" aria-hidden="true">XLSX</span>
+            <div class="file-copy">
+              <strong id="fileName">客户档案示例.xlsx</strong>
+              <span id="fileMeta">2 张工作表 · 8 条有效记录</span>
+            </div>
+          </div>
+          <button class="btn btn-small btn-quiet" id="changeFileBtn" type="button">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+              <path d="M10 13.5V4.8m0 0L6.8 8M10 4.8 13.2 8M4 13.2v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            更换文件
+          </button>
+        </div>
+
+        <div class="setup-grid">
+          <aside class="controls-card" aria-label="拆分设置">
+            <div class="card-title-row">
+              <h2>拆分设置</h2>
+              <span class="micro-tag">第 2 步</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sheetSelect">工作表</label>
+              <div class="select-wrap">
+                <select id="sheetSelect"></select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label class="field-label" for="headerRowInput">表头所在行</label>
+                <span class="field-hint">从这一行读取列名</span>
+              </div>
+              <input class="text-input" id="headerRowInput" type="number" min="1" step="1" inputmode="numeric" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="nameColumnSelect">用哪一列命名文件</label>
+              <div class="select-wrap">
+                <select id="nameColumnSelect"></select>
+              </div>
+            </div>
+
+            <label class="switch-row" for="skipEmptyToggle">
+              <input id="skipEmptyToggle" type="checkbox" checked />
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-copy">
+                <strong>跳过空白字段</strong>
+                <small>空单元格不写进 Word 表格</small>
+              </span>
+            </label>
+
+            <div class="control-divider" aria-hidden="true"></div>
+
+            <div class="export-card">
+              <span class="export-eyebrow">即将生成</span>
+              <div class="export-count"><strong id="genCount">8</strong><span>份 Word</span></div>
+              <p class="export-sample" id="genSample">文件名示例：—</p>
+              <button class="btn btn-primary btn-generate" id="generateBtn" type="button">
+                <span class="btn-label" id="generateBtnLabel">生成并下载 ZIP</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <svg class="btn-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <path d="M10 3.8v9m0 0-3.2-3.2M10 12.8l3.2-3.2M4 15.8h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <button class="btn btn-preview" id="previewDownloadBtn" type="button">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <svg class="btn-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <path d="M10 4v8.5m0 0L7.2 9.7M10 12.5l2.8-2.8M4.5 15.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="btn-label" id="previewDownloadLabel">下载当前这份 Word</span>
+            </button>
+
+            <div class="control-warning" id="controlWarning" role="status" hidden></div>
+          </aside>
+
+          <div class="preview-stack" id="previewStack">
+            <section class="preview-card" aria-labelledby="preview-title">
+              <div class="card-head">
+                <div>
+                  <h3 id="preview-title">拆分预览</h3>
+                  <p class="card-sub">点击任意一行，右侧查看对应 Word 样式</p>
+                </div>
+                <span class="count-tag" id="previewCountTag">共 8 条</span>
+              </div>
+              <div class="table-scroll" id="previewTableScroll">
+                <table class="preview-table" aria-label="拆分结果预览">
+                  <thead id="previewTableHead"></thead>
+                  <tbody id="previewTableBody"></tbody>
+                </table>
+                <div class="preview-empty" id="previewEmpty" hidden></div>
+              </div>
+              <div class="preview-foot" id="previewFoot"></div>
+            </section>
+
+            <section class="paper-card" aria-labelledby="paper-title">
+              <div class="card-head paper-card-head">
+                <div>
+                  <h3 id="paper-title">Word 效果预览</h3>
+                  <p class="card-sub">实际导出为 A4 版式，内容较多时自动分页</p>
+                </div>
+                <span class="count-tag count-tag-warm" id="paperRowTag">第 2 行</span>
+              </div>
+              <div class="paper-stage">
+                <article class="paper" id="paperPreview" aria-label="Word 文档样式预览">
+                  <h4 class="paper-title" id="paperDocTitle">记录标题</h4>
+                  <p class="paper-meta" id="paperDocMeta"></p>
+                  <table class="paper-table" aria-label="文档字段预览">
+                    <tbody id="paperTableBody"></tbody>
+                  </table>
+                  <div class="paper-footer" aria-hidden="true">第 1 页</div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel success-panel" id="successPanel" aria-labelledby="success-title" hidden>
+        <div class="success-card">
+          <div class="success-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <circle cx="22" cy="22" r="20" fill="#e6efe9" />
+              <path d="m13.5 22.5 5.8 5.7 11.2-12" fill="none" stroke="#1e5846" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p class="success-eyebrow">第 3 步完成</p>
+          <h2 id="success-title">已生成 <span id="successCount">8</span> 份 Word</h2>
+          <p class="success-desc">压缩包已开始下载：<strong id="successZipName">拆分结果-Word.zip</strong></p>
+
+          <div class="success-metrics">
+            <div class="metric">
+              <span>工作表</span>
+              <strong id="successSheet">—</strong>
+            </div>
+            <div class="metric">
+              <span>命名列</span>
+              <strong id="successNameColumn">—</strong>
+            </div>
+            <div class="metric">
+              <span>空白字段</span>
+              <strong id="successSkipEmpty">已跳过</strong>
+            </div>
+            <div class="metric">
+              <span>压缩包大小</span>
+              <strong id="successZipSize">—</strong>
+            </div>
+          </div>
+
+          <div class="success-files">
+            <div class="success-files-head">
+              <span>压缩包里的文件</span>
+              <small>每份都是独立的 .docx</small>
+            </div>
+            <div class="file-chip-list" id="successFileList"></div>
+            <p class="file-chip-more" id="successFileMore" hidden></p>
+          </div>
+
+          <div class="success-actions">
+            <button class="btn btn-primary" id="downloadAgainBtn" type="button">
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                <path d="M10 3.8v9m0 0-3.2-3.2M10 12.8l3.2-3.2M4 15.8h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              再次下载 ZIP
+            </button>
+            <button class="btn btn-secondary" id="backToSetupBtn" type="button">返回调整</button>
+            <button class="btn btn-text" id="resetAnotherBtn" type="button">再拆另一份</button>
+          </div>
+          <p class="success-hint">如果浏览器没有自动开始下载，点「再次下载 ZIP」即可。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>拆成单</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span>本机运行</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span>不保存表格与文档</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
+
